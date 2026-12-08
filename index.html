@@ -47,16 +47,13 @@
      nothing else supports. Source order matters: first playable wins. The
      aspect-ratio reserves the box before the video loads, so nothing shifts. */
   .hero-logo{display:block;margin:0 auto;width:100%;max-width:340px;aspect-ratio:1240/372;
-    filter:drop-shadow(0 12px 40px rgba(0,0,0,0.7)) drop-shadow(0 0 22px rgba(243,90,75,0.2));
-    animation:float 7s ease-in-out infinite;}
+    filter:drop-shadow(0 12px 40px rgba(0,0,0,0.7));}
   .hero-logo video{display:block;width:100%;height:100%;object-fit:contain;}
-  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
   .hero-handle{font-family:'Sora',sans-serif;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:#FFF;margin-top:16px;font-weight:600;text-shadow:0 2px 6px rgba(0,0,0,0.85);}
   .hero-tagline{font-family:'Sora',sans-serif;text-transform:uppercase;letter-spacing:0.06em;font-size:13px;color:var(--steel-bright);margin-top:8px;font-weight:500;text-shadow:0 2px 6px rgba(0,0,0,0.85);}
 
-  .section{margin-bottom:30px;}
+  .section{margin-bottom:40px;}
   .section-label{font-family:'Piazzolla',Georgia,serif;text-transform:uppercase;font-size:19px;letter-spacing:0.09em;color:#FFF;text-align:center;display:block;margin-bottom:16px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,0.95);}
-  .section-label::before,.section-label::after{content:'◆';color:var(--blood);margin:0 12px;font-size:9px;vertical-align:3px;opacity:0.9;}
 
   .link{display:flex;align-items:center;gap:14px;padding:16px 20px;margin-bottom:11px;border-radius:8px;
     background:rgba(20,23,28,0.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
@@ -111,8 +108,7 @@
     .section-label{font-size:14px;}
   }
   @media (prefers-reduced-motion:reduce){
-    .hero-logo{animation:none;
-      background:url("encrafted-logo-sheen-poster.webp") center/contain no-repeat;}
+    .hero-logo{background:url("encrafted-logo-sheen-poster.webp") center/contain no-repeat;}
     .hero-logo video{visibility:hidden;}
     .fade-in{animation:none;opacity:1;transform:none;}
   }
@@ -133,7 +129,7 @@
         </video>
       </div>
       <div class="hero-handle">@RILEYJGRAY</div>
-      <p class="hero-tagline">Crafting roguelike · Every floor has a price</p>
+      <p class="hero-tagline">Every floor has a price</p>
     </div>
 
     <!-- ── PLAY ── -->
@@ -143,7 +139,7 @@
         <span class="link-icon">⭐</span>
         <div class="link-content">
           <span class="link-title">Wishlist on Steam</span>
-          <span class="link-sub">In development · a bag of junk and a number to hit</span>
+          <span class="link-sub">In development, no date yet</span>
         </div>
         <span class="link-arrow">→</span>
       </a>
@@ -151,7 +147,7 @@
         <span class="link-icon">▶️</span>
         <div class="link-content">
           <span class="link-title">Watch the Trailer</span>
-          <span class="link-sub">Watch it work</span>
+          <span class="link-sub">On YouTube</span>
         </div>
         <span class="link-arrow">→</span>
       </a>
@@ -166,7 +162,7 @@
         </span>
         <div class="link-content">
           <span class="link-title">Join the Discord</span>
-          <span class="link-sub">Where Riley posts the work in progress</span>
+          <span class="link-sub">Riley posts progress here</span>
         </div>
         <span class="link-arrow">→</span>
       </a>
@@ -191,7 +187,7 @@
     </div>
 
     <div class="footer fade-in">
-      Code and art by Riley J Gray, with no AI · Published by
+      Code and art by Riley J Gray, with no AI. Published by
       <a href="https://www.indieformer.com" target="_blank" rel="noopener">Indieformer</a>
     </div>
 
