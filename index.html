@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encrafted — Links</title>
+<meta name="description" content="A crafting roguelike where all you have got is a bag of junk. Combine materials on the bench into something worth more, then sell to clear the floor’s number. Wishlist on Steam, watch the trailer, join the Discord.">
+<meta name="theme-color" content="#141821">
+<link rel="canonical" href="https://encrafted.indieformer.com/">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Encrafted — Links">
+<meta property="og:description" content="A crafting roguelike where all you have got is a bag of junk. Miss the floor’s number and the run is over.">
+<meta property="og:image" content="https://indieformer.com/encrafted/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@rileyjgray">
+<meta name="twitter:title" content="Encrafted — Links">
+<meta name="twitter:description" content="A crafting roguelike where all you have got is a bag of junk. Miss the floor’s number and the run is over.">
+<meta name="twitter:image" content="https://indieformer.com/encrafted/og.jpg">
+
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Piazzolla:wght@800&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#141821; --void-mid:#1A1F2A; --void-lite:#242A37; --void-lighter:#333A48;
+    --blood:#B07BE0; --blood-bright:#CBA3F0; --gold:#E9B84A; --gold-bright:#FBD470; --gold-dim:#B98A2E;
+    --steel:#8E8472; --steel-bright:#B8AC97; --ash:#B8AC97;
+    --bone:#F3EADA; --text:#F3EADA; --text-secondary:#B8AC97;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:var(--void);color:var(--text);font-family:'Sora',system-ui,-apple-system,Arial,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+
+  .bg{position:fixed;inset:0;background:url('hero-bg.jpg') center 28%/cover no-repeat;filter:brightness(0.6) saturate(1.05);z-index:0;will-change:transform;}
+  .bg-overlay{position:fixed;inset:0;background:linear-gradient(to bottom,rgba(12,14,17,0.55) 0%,rgba(12,14,17,0.35) 34%,var(--void) 100%);z-index:1;pointer-events:none;}
+
+  .container{max-width:480px;margin:0 auto;padding:64px 24px;position:relative;z-index:2;}
+
+  .hero{text-align:center;margin-bottom:40px;will-change:transform;}
+  /* The wordmark is Riley's Resolve render, the same one the game page uses.
+     Two sources because Safari plays VP9 WebM but silently drops its alpha and
+     would show a solid block; it takes the HEVC-with-alpha .mov instead, which
+     nothing else supports. Source order matters: first playable wins. The
+     aspect-ratio reserves the box before the video loads, so nothing shifts. */
+  .hero-logo{display:block;margin:0 auto;width:100%;max-width:340px;aspect-ratio:1240/372;
+    filter:drop-shadow(0 12px 40px rgba(0,0,0,0.7)) drop-shadow(0 0 22px rgba(243,90,75,0.2));
+    animation:float 7s ease-in-out infinite;}
+  .hero-logo video{display:block;width:100%;height:100%;object-fit:contain;}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .hero-handle{font-family:'Sora',sans-serif;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:#FFF;margin-top:16px;font-weight:600;text-shadow:0 2px 6px rgba(0,0,0,0.85);}
+  .hero-tagline{font-family:'Sora',sans-serif;text-transform:uppercase;letter-spacing:0.06em;font-size:13px;color:var(--steel-bright);margin-top:8px;font-weight:500;text-shadow:0 2px 6px rgba(0,0,0,0.85);}
+
+  .section{margin-bottom:30px;}
+  .section-label{font-family:'Piazzolla',Georgia,serif;text-transform:uppercase;font-size:19px;letter-spacing:0.09em;color:#FFF;text-align:center;display:block;margin-bottom:16px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,0.95);}
+  .section-label::before,.section-label::after{content:'◆';color:var(--blood);margin:0 12px;font-size:9px;vertical-align:3px;opacity:0.9;}
+
+  .link{display:flex;align-items:center;gap:14px;padding:16px 20px;margin-bottom:11px;border-radius:8px;
+    background:rgba(20,23,28,0.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border:1px solid rgba(147,192,220,0.14);color:var(--text);text-decoration:none;font-weight:500;font-size:15px;
+    transition:transform 0.2s,border-color 0.2s,background 0.2s,box-shadow 0.2s;}
+  .link:hover{border-color:rgba(255,201,94,0.5);background:rgba(29,33,39,0.94);transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,0.5);}
+  .link-icon{font-size:22px;flex-shrink:0;width:32px;height:32px;display:flex;align-items:center;justify-content:center;}
+  .link-content{flex:1;display:flex;flex-direction:column;min-width:0;}
+  .link-title{font-weight:600;font-size:15px;color:var(--text);line-height:1.25;}
+  .link-sub{font-size:12px;color:var(--text-secondary);margin-top:2px;line-height:1.3;}
+  .link-arrow{color:var(--gold);font-size:18px;opacity:0.55;transition:transform 0.2s,opacity 0.2s;flex-shrink:0;}
+  .link:hover .link-arrow{opacity:1;transform:translateX(4px);}
+
+  .link-primary{background:linear-gradient(135deg,var(--gold) 0%,var(--gold-bright) 100%);border-color:rgba(255,201,94,0.5);box-shadow:0 6px 22px rgba(227,174,63,0.32);}
+  .link-primary .link-title{color:#160404;font-weight:700;}
+  .link-primary .link-sub{color:rgba(22,4,4,0.72);}
+  .link-primary .link-arrow{color:rgba(22,4,4,0.8);}
+  .link-primary:hover{background:linear-gradient(135deg,var(--gold-bright) 0%,var(--blood-bright) 100%);border-color:var(--blood-bright);box-shadow:0 12px 32px rgba(243,90,75,0.45);}
+  .link-primary:hover .link-title,.link-primary:hover .link-sub,.link-primary:hover .link-arrow{color:#FFF;}
+
+  .link-discord{background:linear-gradient(135deg,#4F3FBF 0%,#6957D4 100%);border-color:rgba(150,130,255,0.4);box-shadow:0 6px 22px rgba(79,63,191,0.32);}
+  .link-discord .link-title{color:#FFF;font-weight:700;}
+  .link-discord .link-sub{color:rgba(255,255,255,0.85);}
+  .link-discord .link-arrow{color:rgba(255,255,255,0.9);}
+  .link-discord .link-icon svg{fill:#FFF;}
+  .link-discord:hover{background:linear-gradient(135deg,#5B4BCF 0%,#7A68E5 100%);border-color:rgba(180,160,255,0.6);box-shadow:0 12px 32px rgba(105,87,212,0.45);}
+
+  .link-social .link-icon svg{width:22px;height:22px;fill:var(--ash);}
+  .link-social:hover .link-icon svg{fill:var(--gold-bright);}
+
+  .press{margin-top:52px;text-align:center;}
+  .press-link{display:inline-block;font-family:'Sora',sans-serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-secondary);text-decoration:none;border-bottom:1px dotted rgba(168,180,190,0.4);padding-bottom:2px;transition:color 0.2s,border-color 0.2s;}
+  .press-link:hover{color:var(--gold-bright);border-color:var(--gold-bright);}
+
+  .footer{text-align:center;margin-top:26px;font-size:11px;color:var(--text-secondary);opacity:0.6;letter-spacing:0.05em;}
+  .footer a{color:var(--text-secondary);text-decoration:none;border-bottom:1px solid rgba(168,180,190,0.25);}
+  .footer a:hover{color:var(--gold-bright);}
+
+  .fade-in{opacity:0;transform:translateY(14px);animation:fadeIn 0.7s cubic-bezier(0.2,0.7,0.2,1) forwards;}
+  @keyframes fadeIn{to{opacity:1;transform:translateY(0);}}
+  .stagger>*:nth-child(1){animation-delay:0.05s;}
+  .stagger>*:nth-child(2){animation-delay:0.12s;}
+  .stagger>*:nth-child(3){animation-delay:0.19s;}
+  .stagger>*:nth-child(4){animation-delay:0.26s;}
+  .stagger>*:nth-child(5){animation-delay:0.33s;}
+  .stagger>*:nth-child(6){animation-delay:0.40s;}
+
+  @media (max-width:420px){
+    .container{padding:44px 18px 48px;}
+    .hero-logo{max-width:280px;}
+    .link{padding:14px 16px;gap:12px;}
+    .section-label{font-size:14px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hero-logo{animation:none;
+      background:url("encrafted-logo-sheen-poster.webp") center/contain no-repeat;}
+    .hero-logo video{visibility:hidden;}
+    .fade-in{animation:none;opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+  <div class="bg" id="bg"></div>
+  <div class="bg-overlay"></div>
+
+  <div class="container">
+
+    <div class="hero fade-in" id="hero">
+      <div class="hero-logo" role="img" aria-label="Encrafted">
+        <video autoplay loop muted playsinline disablepictureinpicture
+               poster="encrafted-logo-sheen-poster.webp" tabindex="-1" aria-hidden="true">
+          <source src="encrafted-logo-sheen-web.mov" type="video/quicktime">
+          <source src="encrafted-logo-sheen-web.webm" type="video/webm">
+        </video>
+      </div>
+      <div class="hero-handle">@RILEYJGRAY</div>
+      <p class="hero-tagline">Crafting roguelike · Every floor has a price</p>
+    </div>
+
+    <!-- ── PLAY ── -->
+    <div class="section stagger">
+      <span class="section-label fade-in">play</span>
+      <a class="link link-primary fade-in" href="https://store.steampowered.com/app/4093900/Encrafted/" target="_blank" rel="noopener">
+        <span class="link-icon">⭐</span>
+        <div class="link-content">
+          <span class="link-title">Wishlist on Steam</span>
+          <span class="link-sub">In development · a bag of junk and a number to hit</span>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+      <a class="link fade-in" href="https://www.youtube.com/watch?v=sEd2n2XLg_I" target="_blank" rel="noopener">
+        <span class="link-icon">▶️</span>
+        <div class="link-content">
+          <span class="link-title">Watch the Trailer</span>
+          <span class="link-sub">Watch it work</span>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+    </div>
+
+    <!-- ── COMMUNITY ── -->
+    <div class="section stagger">
+      <span class="section-label fade-in">join the community</span>
+      <a class="link link-discord fade-in" href="https://discord.gg/Z2HTMGNtwM" target="_blank" rel="noopener">
+        <span class="link-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09c-.01-.02-.04-.03-.07-.03c-1.5.26-2.93.71-4.27 1.33c-.01 0-.02.01-.03.02C2.07 9.46 1.32 13.46 1.69 17.41c0 .02.01.04.03.05a17.49 17.49 0 0 0 5.27 2.65c.03.01.06 0 .07-.02c.4-.55.76-1.13 1.07-1.74c.02-.04 0-.08-.04-.09c-.57-.22-1.11-.48-1.64-.78c-.04-.02-.04-.08-.01-.11c.11-.08.22-.17.33-.25c.02-.02.05-.02.07-.01c3.44 1.57 7.15 1.57 10.55 0c.02-.01.05-.01.07.01c.11.09.22.17.33.26c.04.03.04.09-.01.11c-.52.31-1.07.56-1.64.78c-.04.01-.05.06-.04.09c.32.61.68 1.19 1.07 1.74c.03.01.06.02.09.01a17.43 17.43 0 0 0 5.28-2.65c.02-.01.03-.03.03-.05c.44-4.57-.73-8.54-3.1-12.06c-.01-.01-.02-.02-.04-.02zM8.52 15c-1.03 0-1.89-.95-1.89-2.12c0-1.17.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12c0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12c0-1.17.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12c0 1.17-.83 2.12-1.89 2.12z"/></svg>
+        </span>
+        <div class="link-content">
+          <span class="link-title">Join the Discord</span>
+          <span class="link-sub">Where Riley posts the work in progress</span>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+      <a class="link link-social fade-in" href="https://www.youtube.com/channel/UCA0N08_ps6wNwuWAutr4ZDQ" target="_blank" rel="noopener">
+        <span class="link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6l-6.3 3.6z"/></svg>
+        </span>
+        <div class="link-content">
+          <span class="link-title">YouTube</span>
+          <span class="link-sub">Riley’s channel</span>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+      <a class="link link-social fade-in" href="https://x.com/RileyJGray" target="_blank" rel="noopener">
+        <span class="link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26l8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231l5.451-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg>
+        </span>
+        <div class="link-content">
+          <span class="link-title">X (Twitter)</span>
+          <span class="link-sub">@RileyJGray</span>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+    </div>
+
+    <div class="footer fade-in">
+      Code and art by Riley J Gray, with no AI · Published by
+      <a href="https://www.indieformer.com" target="_blank" rel="noopener">Indieformer</a>
+    </div>
+
+  </div>
+
+  <script>
+    (function(){
+      var hero=document.getElementById('hero'),bg=document.getElementById('bg');
+      if(!hero||!bg)return;var ticking=false;
+      function onScroll(){if(!ticking){window.requestAnimationFrame(function(){
+        var y=window.scrollY||window.pageYOffset;
+        hero.style.transform='translateY('+(y*-0.18)+'px)';
+        bg.style.transform='scale('+(1+Math.min(y,600)*0.00012)+')';
+        ticking=false;});ticking=true;}}
+      if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){window.addEventListener('scroll',onScroll,{passive:true});}
+    })();
+  </script>
+</body>
+</html>
